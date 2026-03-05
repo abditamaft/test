@@ -213,7 +213,7 @@
                     <text x="10" y="30" class="text-content" fill="#15803d" transform="scale(1.1)">f(n)=Ω(n^(log_b(a)+ε)) → T(n)=Θ(f(n))</text>
                 </g>
                 
-                <text x="25" y="295" class="text-box-title" fill="#b45309">Keterbatasan:</text>
+                <text x="25" y="295" class="text-box-title" fill="#b45309">Keterbatasan umur:</text>
                 <text x="35" y="315" class="text-content" fill="#b45309" transform="scale(1.1)"><tspan class="list-dot">Tidak semua relasi rekurensi dapat diselesaikan (gunakan Akra-Bazzi).</tspan></text>
             </g>
         </g>
