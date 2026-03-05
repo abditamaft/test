@@ -1,0 +1,309 @@
+<svg width="1300" height="1500" viewBox="0 0 1300 1500" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <!-- Font Styles -->
+        <style type="text/css">
+            @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+            .font-inter { font-family: 'Inter', sans-serif; }
+            .text-title { font-size: 48px; font-weight: 800; }
+            .text-subtitle { font-size: 20px; font-weight: 600; }
+            .text-h3 { font-size: 20px; font-weight: 700; }
+            .text-box-title { font-size: 16px; font-weight: 600; }
+            .text-box-subtitle { font-size: 11px; font-weight: 600; }
+            .text-content { font-size: 10px; font-weight: 400; }
+            .list-dot::before { content: '• '; }
+        </style>
+
+        <!-- Shadow Filter -->
+        <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+            <feOffset result="offOut" in="SourceAlpha" dx="3" dy="3"/>
+            <feGaussianBlur result="blurOut" in="offOut" stdDeviation="4"/>
+            <feBlend in="SourceGraphic" in2="blurOut" mode="normal"/>
+        </filter>
+
+        <!-- Background Gradient (Simplified) -->
+        <linearGradient id="grad-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#0f172a;stop-opacity:1" /> <!-- slate-900 -->
+            <stop offset="50%" style="stop-color:#4c1d95;stop-opacity:1" /> <!-- purple-900 -->
+            <stop offset="100%" style="stop-color:#0f172a;stop-opacity:1" /> <!-- slate-900 -->
+        </linearGradient>
+
+        <!-- Node Gradients -->
+        <linearGradient id="grad-main" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#facc15" /><stop offset="50%" style="stop-color:#f97316" /><stop offset="100%" style="stop-color:#ef4444" /></linearGradient>
+        <linearGradient id="grad-blue" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#3b82f6" /><stop offset="100%" style="stop-color:#2563eb" /></linearGradient>
+        <linearGradient id="grad-purple" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#a855f7" /><stop offset="100%" style="stop-color:#9333ea" /></linearGradient>
+        <linearGradient id="grad-green" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#22c55e" /><stop offset="100%" style="stop-color:#16a34a" /></linearGradient>
+        <linearGradient id="grad-teal-green" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#14b8a6" /><stop offset="100%" style="stop-color:#0d9488" /></linearGradient>
+        <linearGradient id="grad-orange-red" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#f97316" /><stop offset="100%" style="stop-color:#ef4444" /></linearGradient>
+        <linearGradient id="grad-indigo" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#6366f1" /><stop offset="100%" style="stop-color:#4f46e5" /></linearGradient>
+        <linearGradient id="grad-red" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#ef4444" /><stop offset="100%" style="stop-color:#dc2626" /></linearGradient>
+        <linearGradient id="grad-teal" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#14b8a6" /><stop offset="100%" style="stop-color:#0d9488" /></linearGradient>
+        <linearGradient id="grad-pink" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#ec4899" /><stop offset="100%" style="stop-color:#db2777" /></linearGradient>
+        <linearGradient id="grad-yellow" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#fcd34d" /><stop offset="100%" style="stop-color:#f59e0b" /></linearGradient>
+
+        <!-- Reusable Icon Paths (Simplified Lucide/Tailwind Icons) -->
+        <g id="icon-BookOpen"><path d="M2 15s1.5 0 2.5-.5m-2.5.5v-13h10s2 2 4 0 4 0 4 0v13s-1.5 0-2.5-.5M12 8h8M12 12h8M12 16h8" /></g>
+        <g id="icon-Zap"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></g>
+        <g id="icon-CheckCircle"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01" /></g>
+        <g id="icon-Target"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></g>
+        <g id="icon-TrendingUp"><polyline points="12 19 12 5 19 12"/></g>
+        <g id="icon-Code"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></g>
+        <g id="icon-AlertCircle"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></g>
+        <g id="icon-Cpu"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M9 2v2M15 20v2M9 20v2M20 9h2M20 15h2M2 9h2M2 15h2"/></g>
+        <g id="icon-Brain"><path d="M12 2a10 10 0 0 1 10 10c0 4.41-3.58 8-8 8s-8-3.59-8-8a10 10 0 0 1 10-10zM12 12v0m0-4v0m0 8v0m-4-4v0m8 0v0m-4-4l-3 4 3 4 3-4z"/></g>
+    </defs>
+
+    <!-- Main Background -->
+    <rect width="100%" height="100%" fill="url(#grad-bg)"/>
+
+    <!-- Header -->
+    <g class="font-inter" text-anchor="middle">
+        <text x="650" y="55" class="text-title" fill="white">ALGORITMA DIVIDE AND CONQUER</text>
+        <text x="650" y="85" class="text-subtitle" fill="#e9d5ff">Mindmap Lengkap & Komprehensif</text>
+    </g>
+
+    <!-- Main Content Layout (3 Columns) -->
+    <g transform="translate(100, 150)">
+        
+        <!-- COLUMN 1 (x=0) -->
+        <g transform="translate(0, 0)">
+            <g id="node-1" transform="translate(0, 0)">
+                <rect x="0" y="0" width="350" height="230" rx="12" ry="12" fill="url(#grad-blue)" filter="url(#shadow)"/>
+                <use href="#icon-BookOpen" x="10" y="10" transform="scale(1.2)" stroke="white" stroke-width="1.5" fill="none"/>
+                <text x="45" y="25" class="text-h3" fill="white">1. KONSEP DASAR</text>
+                <rect x="10" y="40" width="330" height="175" rx="8" ry="8" fill="white" fill-opacity="0.9"/>
+                
+                <text x="25" y="65" class="text-box-title" fill="#1e40af">Definisi:</text>
+                <text x="35" y="85" class="text-content" fill="#1e40af" transform="scale(1.1)"><tspan class="list-dot">Paradigma memecah masalah besar jadi sub-masalah lebih kecil</tspan></text>
+                <text x="35" y="100" class="text-content" fill="#1e40af" transform="scale(1.1)"><tspan class="list-dot">Pendekatan rekursif</tspan></text>
+                <text x="35" y="115" class="text-content" fill="#1e40af" transform="scale(1.1)"><tspan class="list-dot">Mengubah kompleks jadi sederhana</tspan></text>
+
+                <text x="25" y="145" class="text-box-title" fill="#1e40af">Prinsip Kerja:</text>
+                <text x="35" y="165" class="text-content" fill="#1e40af" transform="scale(1.1)"><tspan class="list-dot">Memecah hingga cukup sederhana</tspan></text>
+                <text x="35" y="180" class="text-content" fill="#1e40af" transform="scale(1.1)"><tspan class="list-dot">Dibuktikan dengan induksi matematis</tspan></text>
+                <text x="35" y="195" class="text-content" fill="#1e40af" transform="scale(1.1)"><tspan class="list-dot">Biaya via relasi rekurensi</tspan></text>
+            </g>
+
+            <g id="node-3" transform="translate(0, 250)">
+                <rect x="0" y="0" width="350" height="250" rx="12" ry="12" fill="url(#grad-purple)" filter="url(#shadow)"/>
+                <use href="#icon-Zap" x="10" y="10" transform="scale(1.2)" stroke="white" stroke-width="1.5" fill="none"/>
+                <text x="45" y="25" class="text-h3" fill="white">3. KARAKTERISTIK</text>
+                <rect x="10" y="40" width="330" height="200" rx="8" ry="8" fill="white" fill-opacity="0.9"/>
+
+                <text x="25" y="65" class="text-box-title" fill="#6b21a8">Ciri-ciri:</text>
+                <text x="35" y="85" class="text-content" fill="#6b21a8" transform="scale(1.1)"><tspan class="list-dot">Sub-masalah independen</tspan></text>
+                <text x="35" y="100" class="text-content" fill="#6b21a8" transform="scale(1.1)"><tspan class="list-dot">Menggunakan rekursi</tspan></text>
+                <text x="35" y="115" class="text-content" fill="#6b21a8" transform="scale(1.1)"><tspan class="list-dot">Butuh base case</tspan></text>
+                <text x="35" y="130" class="text-content" fill="#6b21a8" transform="scale(1.1)"><tspan class="list-dot">Optimal substructure</tspan></text>
+
+                <text x="25" y="160" class="text-box-title" fill="#6b21a8">Komponen:</text>
+                <text x="35" y="180" class="text-content" fill="#6b21a8" transform="scale(1.1)"><tspan class="list-dot">Recursion (fondasi)</tspan></text>
+                <text x="35" y="195" class="text-content" fill="#6b21a8" transform="scale(1.1)"><tspan class="list-dot">Base Case (stop kondisi)</tspan></text>
+                <text x="35" y="210" class="text-content" fill="#6b21a8" transform="scale(1.1)"><tspan class="list-dot">Divide/Conquer/Combine Step</tspan></text>
+            </g>
+
+            <g id="node-6" transform="translate(0, 520)">
+                <rect x="0" y="0" width="350" height="250" rx="12" ry="12" fill="url(#grad-green)" filter="url(#shadow)"/>
+                <use href="#icon-CheckCircle" x="10" y="10" transform="scale(1.2)" stroke="white" stroke-width="1.5" fill="none"/>
+                <text x="45" y="25" class="text-h3" fill="white">6. KEUNTUNGAN</text>
+                <rect x="10" y="40" width="330" height="200" rx="8" ry="8" fill="white" fill-opacity="0.9"/>
+                
+                <text x="25" y="65" class="text-box-title" fill="#15803d">✓ Efisiensi:</text>
+                <text x="35" y="85" class="text-content" fill="#15803d" transform="scale(1.1)">O(n log n), sangat efisien!</text>
+
+                <text x="25" y="115" class="text-box-title" fill="#15803d">✓ Paralelisme:</text>
+                <text x="35" y="135" class="text-content" fill="#15803d" transform="scale(1.1)">Sub-masalah independen, cocok multi-core</text>
+
+                <text x="25" y="165" class="text-box-title" fill="#15803d">✓ Cache Efisien:</text>
+                <text x="35" y="185" class="text-content" fill="#15803d" transform="scale(1.1)">Natural cache oblivious algorithm</text>
+
+                <text x="25" y="215" class="text-box-title" fill="#15803d">✓ Kesederhanaan:</text>
+                <text x="35" y="235" class="text-content" fill="#15803d" transform="scale(1.1)">Kode lebih bersih, mudah dipahami</text>
+            </g>
+
+            <g id="node-9" transform="translate(0, 790)">
+                <rect x="0" y="0" width="350" height="220" rx="12" ry="12" fill="url(#grad-pink)" filter="url(#shadow)"/>
+                <use href="#icon-Target" x="10" y="10" transform="scale(1.2)" stroke="white" stroke-width="1.5" fill="none"/>
+                <text x="45" y="25" class="text-h3" fill="white">9. PERBANDINGAN (D&C vs DP)</text>
+                <rect x="10" y="40" width="330" height="175" rx="8" ry="8" fill="white" fill-opacity="0.9"/>
+                
+                <g transform="translate(15, 60)">
+                    <rect x="0" y="0" width="155" height="100" rx="4" ry="4" fill="#fce7f3"/>
+                    <text x="8" y="15" class="text-box-subtitle" fill="#9d174d">Divide & Conquer:</text>
+                    <text x="18" y="35" class="text-content" fill="#9d174d" transform="scale(1.1)"><tspan class="list-dot">Hasil TIDAK disimpan</tspan></text>
+                    <text x="18" y="50" class="text-content" fill="#9d174d" transform="scale(1.1)"><tspan class="list-dot">Sub-masalah independen</tspan></text>
+                    <text x="18" y="65" class="text-content" fill="#9d174d" transform="scale(1.1)"><tspan class="list-dot">Ex: Merge Sort</tspan></text>
+                </g>
+
+                <g transform="translate(170, 60)">
+                    <rect x="0" y="0" width="155" height="100" rx="4" ry="4" fill="#eff6ff"/>
+                    <text x="8" y="15" class="text-box-subtitle" fill="#1e40af">Dynamic Programming:</text>
+                    <text x="18" y="35" class="text-content" fill="#1e40af" transform="scale(1.1)"><tspan class="list-dot">Hasil DISIMPAN (Memoization)</tspan></text>
+                    <text x="18" y="50" class="text-content" fill="#1e40af" transform="scale(1.1)"><tspan class="list-dot">Overlapping sub-problems</tspan></text>
+                    <text x="18" y="65" class="text-content" fill="#1e40af" transform="scale(1.1)"><tspan class="list-dot">Ex: Fibonacci, Knapsack</tspan></text>
+                </g>
+            </g>
+        </g>
+        
+        <!-- COLUMN 2 (x=400) - CENTRAL -->
+        <g transform="translate(400, 0)">
+            <g id="node-center" transform="translate(0, 50)">
+                <rect x="0" y="0" width="350" height="200" rx="20" ry="20" fill="url(#grad-main)" stroke="white" stroke-width="4" filter="url(#shadow)"/>
+                <use href="#icon-Brain" x="145" y="25" transform="scale(1.6)" stroke="white" stroke-width="1.5" fill="none"/>
+                <text x="175" y="55" class="text-h3" fill="white" text-anchor="middle" font-weight="900">DIVIDE AND CONQUER</text>
+                <rect x="20" y="85" width="310" height="95" rx="10" ry="10" fill="white" fill-opacity="0.95"/>
+                <foreignObject x="30" y="95" width="290" height="80">
+                    <div xmlns="http://www.w3.org/1999/xhtml" class="font-inter text-center text-gray-800 text-sm p-1">
+                        Paradigma pemecahan masalah yang memecah masalah besar menjadi sub-masalah lebih kecil, menyelesaikannya, dan menggabungkan solusinya
+                    </div>
+                </foreignObject>
+            </g>
+
+            <g id="node-2" transform="translate(0, 270)">
+                <rect x="0" y="0" width="350" height="300" rx="12" ry="12" fill="url(#grad-teal-green)" filter="url(#shadow)"/>
+                <use href="#icon-Target" x="10" y="10" transform="scale(1.2)" stroke="white" stroke-width="1.5" fill="none"/>
+                <text x="45" y="25" class="text-h3" fill="white">2. TIGA LANGKAH UTAMA</text>
+                
+                <g transform="translate(10, 40)">
+                    <rect x="0" y="0" width="330" height="75" rx="8" ry="8" fill="#d1fae5"/>
+                    <text x="10" y="20" class="text-box-title" fill="#065f46">A. DIVIDE (Pembagian)</text>
+                    <text x="20" y="40" class="text-content" fill="#065f46" transform="scale(1.1)"><tspan class="list-dot">Memecah masalah asli jadi sub-masalah lebih kecil</tspan></text>
+                    <text x="20" y="55" class="text-content" fill="#065f46" transform="scale(1.1)"><tspan class="list-dot">Rekursif hingga 'atomic' (paling sederhana)</tspan></text>
+                </g>
+
+                <g transform="translate(10, 120)">
+                    <rect x="0" y="0" width="330" height="75" rx="8" ry="8" fill="#ccfbf1"/>
+                    <text x="10" y="20" class="text-box-title" fill="#0e7490">B. CONQUER (Penaklukan)</text>
+                    <text x="20" y="40" class="text-content" fill="#0e7490" transform="scale(1.1)"><tspan class="list-dot">Selesaikan setiap sub-masalah secara individual</tspan></text>
+                    <text x="20" y="55" class="text-content" fill="#0e7490" transform="scale(1.1)"><tspan class="list-dot">Masalah sederhana diselesaikan langsung (Base Case)</tspan></text>
+                </g>
+
+                <g transform="translate(10, 200)">
+                    <rect x="0" y="0" width="330" height="75" rx="8" ry="8" fill="#dbeafe"/>
+                    <text x="10" y="20" class="text-box-title" fill="#1e40af">C. COMBINE (Penggabungan)</text>
+                    <text x="20" y="40" class="text-content" fill="#1e40af" transform="scale(1.1)"><tspan class="list-dot">Menggabungkan solusi sub-masalah dari bawah ke atas</tspan></text>
+                    <text x="20" y="55" class="text-content" fill="#1e40af" transform="scale(1.1)"><tspan class="list-dot">Merumuskan solusi untuk masalah asli</tspan></text>
+                </g>
+            </g>
+
+            <g id="node-4" transform="translate(0, 590)">
+                <rect x="0" y="0" width="350" height="350" rx="12" ry="12" fill="url(#grad-orange-red)" filter="url(#shadow)"/>
+                <use href="#icon-TrendingUp" x="10" y="10" transform="scale(1.2)" stroke="white" stroke-width="1.5" fill="none"/>
+                <text x="45" y="25" class="text-h3" fill="white">4. MASTER THEOREM (Kompleksitas)</text>
+                <rect x="10" y="40" width="330" height="300" rx="8" ry="8" fill="white" fill-opacity="0.9"/>
+                
+                <text x="25" y="65" class="text-box-title" fill="#b45309">Rumus Rekurensi:</text>
+                <rect x="25" y="75" width="300" height="25" rx="4" ry="4" fill="#fff7ed"/>
+                <text x="175" y="92" class="text-box-title" fill="#b45309" text-anchor="middle">T(n) = aT(n/b) + f(n)</text>
+                
+                <text x="25" y="125" class="text-box-title" fill="#b45309">Tiga Kasus:</text>
+
+                <g transform="translate(25, 140)">
+                    <rect x="0" y="0" width="300" height="40" rx="4" ry="4" fill="#fef2f2"/>
+                    <text x="10" y="15" class="text-box-subtitle" fill="#dc2626">Kasus 1:</text>
+                    <text x="10" y="30" class="text-content" fill="#dc2626" transform="scale(1.1)">f(n)=O(n^(log_b(a)-ε)) → T(n)=Θ(n^log_b(a))</text>
+                </g>
+                <g transform="translate(25, 185)">
+                    <rect x="0" y="0" width="300" height="40" rx="4" ry="4" fill="#fffde7"/>
+                    <text x="10" y="15" class="text-box-subtitle" fill="#ca8a04">Kasus 2:</text>
+                    <text x="10" y="30" class="text-content" fill="#ca8a04" transform="scale(1.1)">f(n)=Θ(n^log_b(a)) → T(n)=Θ(n^log_b(a) * log n)</text>
+                </g>
+                <g transform="translate(25, 230)">
+                    <rect x="0" y="0" width="300" height="40" rx="4" ry="4" fill="#f0fff4"/>
+                    <text x="10" y="15" class="text-box-subtitle" fill="#15803d">Kasus 3:</text>
+                    <text x="10" y="30" class="text-content" fill="#15803d" transform="scale(1.1)">f(n)=Ω(n^(log_b(a)+ε)) → T(n)=Θ(f(n))</text>
+                </g>
+                
+                <text x="25" y="295" class="text-box-title" fill="#b45309">Keterbatasan:</text>
+                <text x="35" y="315" class="text-content" fill="#b45309" transform="scale(1.1)"><tspan class="list-dot">Tidak semua relasi rekurensi dapat diselesaikan (gunakan Akra-Bazzi).</tspan></text>
+            </g>
+        </g>
+
+        <!-- COLUMN 3 (x=800) -->
+        <g transform="translate(800, 0)">
+            <g id="node-5" transform="translate(0, 0)">
+                <rect x="0" y="0" width="350" height="350" rx="12" ry="12" fill="url(#grad-indigo)" filter="url(#shadow)"/>
+                <use href="#icon-Code" x="10" y="10" transform="scale(1.2)" stroke="white" stroke-width="1.5" fill="none"/>
+                <text x="45" y="25" class="text-h3" fill="white">5. ALGORITMA KLASIK</text>
+                <rect x="10" y="40" width="330" height="300" rx="8" ry="8" fill="white" fill-opacity="0.9"/>
+
+                <text x="25" y="65" class="text-box-title" fill="#4338ca">🔹 Sorting:</text>
+                <text x="35" y="85" class="text-content" fill="#4338ca" transform="scale(1.1)"><tspan class="list-dot"><tspan font-weight="700">Merge Sort:</tspan> O(n log n), stabil</tspan></text>
+                <text x="35" y="100" class="text-content" fill="#4338ca" transform="scale(1.1)"><tspan class="list-dot"><tspan font-weight="700">Quick Sort:</tspan> O(n log n) avg, in-place</tspan></text>
+
+                <text x="25" y="130" class="text-box-title" fill="#4338ca">🔹 Searching:</text>
+                <text x="35" y="150" class="text-content" fill="#4338ca" transform="scale(1.1)"><tspan class="list-dot"><tspan font-weight="700">Binary Search:</tspan> O(log n)</tspan></text>
+
+                <text x="25" y="180" class="text-box-title" fill="#4338ca">🔹 Mathematical:</text>
+                <text x="35" y="200" class="text-content" fill="#4338ca" transform="scale(1.1)"><tspan class="list-dot"><tspan font-weight="700">Karatsuba:</tspan> O(n^1.58), perkalian cepat</tspan></text>
+                <text x="35" y="215" class="text-content" fill="#4338ca" transform="scale(1.1)"><tspan class="list-dot"><tspan font-weight="700">Strassen:</tspan> O(n^2.89), perkalian matriks</tspan></text>
+                <text x="35" y="230" class="text-content" fill="#4338ca" transform="scale(1.1)"><tspan class="list-dot"><tspan font-weight="700">FFT:</tspan> O(n log n), sinyal processing</tspan></text>
+
+                <text x="25" y="260" class="text-box-title" fill="#4338ca">🔹 Geometric:</text>
+                <text x="35" y="280" class="text-content" fill="#4338ca" transform="scale(1.1)"><tspan class="list-dot"><tspan font-weight="700">Closest Pair:</tspan> Pasangan titik terdekat</tspan></text>
+
+                <text x="25" y="310" class="text-box-title" fill="#4338ca">🔹 Other:</text>
+                <text x="35" y="330" class="text-content" fill="#4338ca" transform="scale(1.1)"><tspan class="list-dot"><tspan font-weight="700">Tower of Hanoi:</tspan> Puzzle klasik rekursi</tspan></text>
+            </g>
+
+            <g id="node-7" transform="translate(0, 370)">
+                <rect x="0" y="0" width="350" height="250" rx="12" ry="12" fill="url(#grad-red)" filter="url(#shadow)"/>
+                <use href="#icon-AlertCircle" x="10" y="10" transform="scale(1.2)" stroke="white" stroke-width="1.5" fill="none"/>
+                <text x="45" y="25" class="text-h3" fill="white">7. KEKURANGAN</text>
+                <rect x="10" y="40" width="330" height="200" rx="8" ry="8" fill="white" fill-opacity="0.9"/>
+                
+                <text x="25" y="65" class="text-box-title" fill="#b91c1c">✗ Manajemen Memori:</text>
+                <text x="35" y="85" class="text-content" fill="#b91c1c" transform="scale(1.1)">Stack tinggi, penggunaan memori berlebih</text>
+
+                <text x="25" y="115" class="text-box-title" fill="#b91c1c">✗ Overhead:</text>
+                <text x="35" y="135" class="text-content" fill="#b91c1c" transform="scale(1.1)">Waktu extra untuk divide & combine</text>
+
+                <text x="25" y="165" class="text-box-title" fill="#b91c1c">✗ Resiko Crash:</text>
+                <text x="35" y="185" class="text-content" fill="#b91c1c" transform="scale(1.1)">Stack overflow jika rekursi salah</text>
+
+                <text x="25" y="215" class="text-box-title" fill="#b91c1c">✗ Kompleksitas:</text>
+                <text x="35" y="235" class="text-content" fill="#b91c1c" transform="scale(1.1)">Debugging lebih sulit, butuh skill rekursi</text>
+            </g>
+
+            <g id="node-8" transform="translate(0, 640)">
+                <rect x="0" y="0" width="350" height="230" rx="12" ry="12" fill="url(#grad-teal)" filter="url(#shadow)"/>
+                <use href="#icon-Cpu" x="10" y="10" transform="scale(1.2)" stroke="white" stroke-width="1.5" fill="none"/>
+                <text x="45" y="25" class="text-h3" fill="white">8. APLIKASI PRAKTIS</text>
+                <rect x="10" y="40" width="330" height="175" rx="8" ry="8" fill="white" fill-opacity="0.9"/>
+                
+                <text x="25" y="65" class="text-box-title" fill="#0f766e">💾 Database Systems:</text>
+                <text x="35" y="85" class="text-content" fill="#0f766e" transform="scale(1.1)">Indexing, query optimization</text>
+
+                <text x="25" y="115" class="text-box-title" fill="#0f766e">🖼️ Image Processing:</text>
+                <text x="35" y="135" class="text-content" fill="#0f766e" transform="scale(1.1)">FFT, kompresi gambar</text>
+
+                <text x="25" y="165" class="text-box-title" fill="#0f766e">⚡ Parallel Computing:</text>
+                <text x="35" y="185" class="text-content" fill="#0f766e" transform="scale(1.1)">Multi-processor, distributed systems</text>
+            </g>
+
+            <g id="node-10" transform="translate(0, 890)">
+                <rect x="0" y="0" width="350" height="230" rx="12" ry="12" fill="url(#grad-yellow)" filter="url(#shadow)"/>
+                <use href="#icon-BookOpen" x="10" y="10" transform="scale(1.2)" stroke="white" stroke-width="1.5" fill="none"/>
+                <text x="45" y="25" class="text-h3" fill="white">10. TIPS IMPLEMENTASI</text>
+                <rect x="10" y="40" width="330" height="175" rx="8" ry="8" fill="white" fill-opacity="0.9"/>
+                
+                <text x="25" y="65" class="text-box-title" fill="#a16207">Best Practices:</text>
+                <text x="35" y="85" class="text-content" fill="#a16207" transform="scale(1.1)"><tspan class="list-dot">Identifikasi base case yang jelas</tspan></text>
+                <text x="35" y="100" class="text-content" fill="#a16207" transform="scale(1.1)"><tspan class="list-dot">Pembagian seimbang untuk efisiensi</tspan></text>
+                <text x="35" y="115" class="text-content" fill="#a16207" transform="scale(1.1)"><tspan class="list-dot">Waspadai keterbatasan stack</tspan></text>
+
+                <text x="25" y="145" class="text-box-title" fill="#a16207">Kapan Menggunakan:</text>
+                <text x="35" y="165" class="text-content" fill="#a16207" transform="scale(1.1)"><tspan class="list-dot">Sub-masalah independen</tspan></text>
+                <text x="35" y="180" class="text-content" fill="#a16207" transform="scale(1.1)"><tspan class="list-dot">Dapat dikombinasikan efisien</tspan></text>
+                <text x="35" y="195" class="text-content" fill="#a16207" transform="scale(1.1)"><tspan class="list-dot">Dataset besar butuh efisiensi</tspan></text>
+            </g>
+        </g>
+    </g>
+    
+    <!-- Footer -->
+    <g class="font-inter" text-anchor="middle">
+        <rect x="100" y="1400" width="1100" height="50" rx="10" ry="10" fill="white" fill-opacity="0.1" stroke="white" stroke-width="1"/>
+        <text x="650" y="1430" class="text-content" fill="white" font-weight="600">
+            📚 Sumber: Wikipedia, GeeksforGeeks, Academic Papers, CLRS Textbook
+        </text>
+    </g>
+</svg>

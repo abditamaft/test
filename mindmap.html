@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mind Map: Algoritma Divide and Conquer</title>
+    <!-- Memuat Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Menggunakan font Inter -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Lighter background */
+        }
+        .mindmap-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .node-box {
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+            border-left: 5px solid;
+            margin-bottom: 8px;
+        }
+        .node-box:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+        }
+        .node-content {
+            padding-left: 20px;
+            margin-top: 10px;
+            border-left: 2px dashed #cbd5e1;
+            padding-bottom: 5px;
+        }
+        .node-children {
+            padding-left: 20px;
+            border-left: 2px solid #e2e8f0;
+            margin-top: 5px;
+        }
+        /* Style untuk ikon SVG (menggantikan Lucide) */
+        .icon {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+
+<div class="mindmap-container">
+    <header class="bg-white rounded-xl shadow-2xl p-8 mb-8 border-b-4 border-indigo-500">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-center mb-2 bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+            Peta Pikiran (Mind Map)
+        </h1>
+        <h2 class="text-2xl font-semibold text-center text-gray-700">
+            Algoritma Divide and Conquer (D&C)
+        </h2>
+        <p class="text-center text-gray-500 mt-3">
+            Klik pada setiap node untuk memperluas/menyembunyikan detail konten.
+        </p>
+    </header>
+
+    <div id="mindmap-root" class="bg-white p-6 rounded-xl shadow-xl">
+        <!-- Konten Mind Map akan dirender di sini oleh JavaScript -->
+    </div>
+
+    <footer class="mt-8 bg-gray-800 text-white rounded-xl p-6 text-sm">
+        <h3 class="font-bold text-lg mb-3 border-b border-gray-600 pb-2">📚 Sumber Referensi Kredibel:</h3>
+        <ul class="list-disc list-inside space-y-1 text-gray-300">
+            <li>• Introduksi Algoritma Komputer (Misalnya: CLRS)</li>
+            <li>• Teori Algoritma dan Struktur Data (Academic Papers)</li>
+            <li>• Analisis Kompleksitas Asimptotik dan Teorema Master</li>
+        </ul>
+    </footer>
+</div>
+
+<script>
+    // Data Mind Map Sesuai Permintaan User (Detailed Content)
+    const mindmapData = {
+        title: "ALGORITMA DIVIDE AND CONQUER",
+        icon: "Brain",
+        color: "indigo",
+        content: "Paradigma pemecahan masalah yang memecah masalah besar menjadi sub-masalah lebih kecil, menyelesaikannya, dan menggabungkan solusinya.",
+        children: [
+            {
+                title: "1. KONSEP DASAR",
+                icon: "BookOpen",
+                color: "blue",
+                children: [
+                    {
+                        title: "Definisi",
+                        content: [
+                            "Paradigma yang memecah masalah besar menjadi 2+ sub-masalah serupa namun lebih sederhana.",
+                            "Pendekatan rekursif untuk pemecahan masalah.",
+                            "Mengubah masalah kompleks menjadi lebih mudah dikelola."
+                        ]
+                    },
+                    {
+                        title: "Prinsip Kerja",
+                        content: [
+                            "Memecah masalah hingga cukup sederhana untuk diselesaikan langsung (Base Case).",
+                            "Kebenaran dibuktikan dengan induksi matematis.",
+                            "Biaya komputasi ditentukan dengan relasi rekurensi."
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "2. TIGA LANGKAH UTAMA",
+                icon: "Target",
+                color: "green",
+                children: [
+                    {
+                        title: "A. DIVIDE (Pembagian)",
+                        content: [
+                            "Memecah masalah asli menjadi sub-masalah lebih kecil.",
+                            "Setiap sub-masalah mewakili bagian dari masalah keseluruhan.",
+                            "Pembagian dilakukan rekursif hingga tidak dapat dibagi lagi.",
+                            "Sub-masalah menjadi 'atomic' (paling sederhana)."
+                        ]
+                    },
+                    {
+                        title: "B. CONQUER (Penaklukan)",
+                        content: [
+                            "Memecahkan setiap sub-masalah secara individual.",
+                            "Dapat menerapkan divide and conquer yang sama secara rekursif.",
+                            "Sub-masalah sederhana diselesaikan secara langsung.",
+                            "Pada tahap ini, masalah dianggap 'solved'."
+                        ]
+                    },
+                    {
+                        title: "C. COMBINE (Penggabungan)",
+                        content: [
+                            "Menggabungkan solusi sub-masalah dari bawah ke atas.",
+                            "Merumuskan solusi untuk masalah asli.",
+                            "Menggabungkan hasil hingga membentuk solusi lengkap."
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "3. KARAKTERISTIK",
+                icon: "Zap",
+                color: "purple",
+                children: [
+                    {
+                        title: "Ciri-ciri Utama",
+                        content: [
+                            "Sub-masalah harus independen satu sama lain.",
+                            "Menggunakan rekursi sebagai tulang punggung.",
+                            "Memerlukan base case untuk menghentikan rekursi.",
+                            "Memiliki optimal substructure property."
+                        ]
+                    },
+                    {
+                        title: "Komponen Penting",
+                        content: [
+                            "Recursion: Fondasi untuk memecah masalah berulang.",
+                            "Base Case: Kondisi yang menghentikan rekursi.",
+                            "Divide Step: Proses membagi masalah.",
+                            "Conquer Step: Menyelesaikan sub-masalah.",
+                            "Combine Step: Menggabungkan solusi."
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "4. ANALISIS KOMPLEKSITAS",
+                icon: "TrendingUp",
+                color: "orange",
+                children: [
+                    {
+                        title: "Master Theorem",
+                        content: [
+                            "Rumus: T(n) = aT(n/b) + f(n)",
+                            "n = ukuran input, a = jumlah sub-masalah, n/b = ukuran setiap sub-masalah.",
+                            "f(n) = biaya pekerjaan di luar panggilan rekursif (Divide & Combine)."
+                        ]
+                    },
+                    {
+                        title: "Tiga Kasus Master Theorem",
+                        children: [
+                            {
+                                title: "Kasus 1",
+                                content: "f(n) = O(n^(log_b(a) - ε)) → T(n) = Θ(n^log_b(a)). Biaya didominasi oleh jumlah sub-masalah."
+                            },
+                            {
+                                title: "Kasus 2",
+                                content: "f(n) = Θ(n^log_b(a)) → T(n) = Θ(n^log_b(a) * log n). Biaya sama di setiap level rekursi (keseimbangan)."
+                            },
+                            {
+                                title: "Kasus 3",
+                                content: "f(n) = Ω(n^(log_b(a) + ε)) → T(n) = Θ(f(n)). Biaya didominasi oleh langkah Divide dan Combine."
+                            }
+                        ]
+                    },
+                    {
+                        title: "Keterbatasan",
+                        content: "Tidak semua relasi rekurensi dapat diselesaikan dengan teorema ini; generalisasinya termasuk metode Akra-Bazzi."
+                    }
+                ]
+            },
+            {
+                title: "5. ALGORITMA KLASIK (Contoh Penggunaan)",
+                icon: "Code",
+                color: "indigo",
+                children: [
+                    {
+                        title: "A. Algoritma Sorting",
+                        children: [
+                            {
+                                title: "Merge Sort",
+                                color: "blue",
+                                content: [
+                                    "Kompleksitas: O(n log n)",
+                                    "Memecah array menjadi 2 bagian, mengurutkan, lalu menggabungkan (Combine Step Mahal)."
+                                ]
+                            },
+                            {
+                                title: "Quick Sort",
+                                color: "blue",
+                                content: [
+                                    "Kompleksitas rata-rata: O(n log n)",
+                                    "Kompleksitas terburuk: O(n²)",
+                                    "Menggunakan Pivot dan Partisi (Divide/Conquer Step Dominan)."
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        title: "B. Algoritma Pencarian",
+                        children: [
+                            {
+                                title: "Binary Search",
+                                color: "green",
+                                content: [
+                                    "Kompleksitas: O(log n)",
+                                    "Membagi interval pencarian menjadi 2 bagian berulang.",
+                                    "Mengurangi ruang pencarian setengah di setiap iterasi."
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        title: "C. Algoritma Matematika",
+                        children: [
+                            {
+                                title: "Karatsuba Algorithm (Perkalian Bilangan Besar)",
+                                color: "purple",
+                                content: [
+                                    "Kompleksitas: O(n^1.58)",
+                                    "Mengurangi perkalian 2 bilangan n-digit menjadi 3 perkalian n/2-digit."
+                                ]
+                            },
+                            {
+                                title: "Strassen's Algorithm (Perkalian Matriks)",
+                                color: "purple",
+                                content: [
+                                    "Kompleksitas: O(n^2.8974) vs O(n³) metode naif.",
+                                    "Menggunakan 7 perkalian matriks rekursif bukan 8."
+                                ]
+                            },
+                            {
+                                title: "Fast Fourier Transform (FFT)",
+                                color: "purple",
+                                content: [
+                                    "Kompleksitas: O(n log n)",
+                                    "Aplikasi: pemrosesan sinyal, kompresi gambar (Cooley-Tukey)."
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        title: "D. Algoritma Geometri",
+                        children: [
+                            {
+                                title: "Closest Pair of Points",
+                                color: "teal",
+                                content: [
+                                    "Menemukan pasangan titik terdekat dalam kumpulan titik.",
+                                    "Lebih efisien dari brute force O(n²)."
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "6. KEUNTUNGAN",
+                icon: "Zap",
+                color: "green",
+                children: [
+                    {
+                        title: "Efisiensi Waktu",
+                        content: [
+                            "Membantu dalam penemuan algoritma O(n log n) yang efisien.",
+                            "Mengurangi kompleksitas waktu secara besar (e.g., dari O(n²) ke O(n log n))."
+                        ]
+                    },
+                    {
+                        title: "Paralelisme",
+                        content: [
+                            "Sub-masalah independen ideal untuk pemrosesan paralel dan sistem multi-core."
+                        ]
+                    },
+                    {
+                        title: "Efisiensi Cache",
+                        content: [
+                            "Secara alami menggunakan cache memori efisien ('cache oblivious').",
+                            "Sub-masalah cukup kecil untuk diselesaikan dalam cache L1/L2."
+                        ]
+                    },
+                    {
+                        title: "Kesederhanaan",
+                        content: [
+                            "Memecah masalah kompleks jadi lebih mudah dikelola.",
+                            "Mempromosikan reusabilitas kode rekursif."
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "7. KEKURANGAN",
+                icon: "AlertCircle",
+                color: "red",
+                children: [
+                    {
+                        title: "Manajemen Memori (Stack)",
+                        content: [
+                            "Membutuhkan memori stack yang tinggi untuk menyimpan state fungsi rekursif.",
+                            "Berisiko Stack Overflow pada masalah yang sangat besar atau rekursi dalam."
+                        ]
+                    },
+                    {
+                        title: "Overhead",
+                        content: [
+                            "Proses membagi, memanggil fungsi, dan menggabungkan memerlukan waktu overhead tambahan.",
+                            "Tidak selalu lebih cepat daripada metode iteratif sederhana untuk input kecil (n kecil)."
+                        ]
+                    },
+                    {
+                        title: "Kompleksitas Implementasi",
+                        content: [
+                            "Implementasi rekursif bisa lebih rumit daripada iteratif sederhana.",
+                            "Debugging bisa lebih sulit karena adanya tumpukan panggilan fungsi."
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "9. PERBANDINGAN DENGAN DP",
+                icon: "Target",
+                color: "pink",
+                children: [
+                    {
+                        title: "Divide and Conquer (D&C)",
+                        content: [
+                            "Sub-masalah **independen** (tidak diselesaikan berulang).",
+                            "Hasil sub-masalah **TIDAK** perlu disimpan (no memoization).",
+                            "Contoh: Merge Sort."
+                        ]
+                    },
+                    {
+                        title: "Dynamic Programming (DP)",
+                        content: [
+                            "Ada **overlapping sub-problems** (sub-masalah diselesaikan berulang).",
+                            "Hasil sub-masalah **DISIMPAN** (memoization/tabulation).",
+                            "Contoh: Fibonacci, Knapsack Problem."
+                        ]
+                    }
+                ]
+            }
+        ]
+    };
+
+    // Mapping untuk warna border dan latar belakang
+    const colorMap = {
+        indigo: { bg: "bg-indigo-100", border: "border-indigo-500", text: "text-indigo-800" },
+        blue: { bg: "bg-blue-100", border: "border-blue-500", text: "text-blue-800" },
+        green: { bg: "bg-green-100", border: "border-green-500", text: "text-green-800" },
+        purple: { bg: "bg-purple-100", border: "border-purple-500", text: "text-purple-800" },
+        orange: { bg: "bg-orange-100", border: "border-orange-500", text: "text-orange-800" },
+        red: { bg: "bg-red-100", border: "border-red-500", text: "text-red-800" },
+        pink: { bg: "bg-pink-100", border: "border-pink-500", text: "text-pink-800" },
+        teal: { bg: "bg-teal-100", border: "border-teal-500", text: "text-teal-800" },
+        yellow: { bg: "bg-yellow-100", border: "border-yellow-500", text: "text-yellow-800" }
+    };
+
+    // Fungsi untuk membuat ikon SVG (menggantikan Lucide/React)
+    function getIconSvg(iconName, colorClass) {
+        // Menggunakan SVG minimal untuk ikon utama
+        const icons = {
+            'Brain': `<svg class="${colorClass}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 1 10 10c0 4.41-3.58 8-8 8s-8-3.59-8-8a10 10 0 0 1 10-10zM12 12v0m0-4v0m0 8v0m-4-4v0m8 0v0m-4-4l-3 4 3 4 3-4z"/></svg>`,
+            'BookOpen': `<svg class="${colorClass}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 15s1.5 0 2.5-.5m-2.5.5v-13h10s2 2 4 0 4 0 4 0v13s-1.5 0-2.5-.5M12 8h8M12 12h8M12 16h8"/></svg>`,
+            'Target': `<svg class="${colorClass}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>`,
+            'TrendingUp': `<svg class="${colorClass}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="12 19 12 5 19 12"/></svg>`,
+            'Code': `<svg class="${colorClass}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+            'Zap': `<svg class="${colorClass}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+            'AlertCircle': `<svg class="${colorClass}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`
+        };
+        // Chevron icons (for expand/collapse)
+        const chevron = {
+            'down': `<svg class="w-5 h-5 transition-transform duration-200 inline" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>`,
+            'right': `<svg class="w-5 h-5 transition-transform duration-200 inline" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19l7-7-7-7"/></svg>`
+        };
+
+        if (iconName === 'chevron-down') return chevron.down;
+        if (iconName === 'chevron-right') return chevron.right;
+        
+        return icons[iconName] || '';
+    }
+
+    // Fungsi utama untuk merender node secara rekursif
+    function renderNode(data, level, defaultExpanded) {
+        const color = data.color || 'gray';
+        const colorStyle = colorMap[color] || colorMap.indigo;
+        const hasChildren = data.children && data.children.length > 0;
+        const isExpanded = data.isExpanded !== undefined ? data.isExpanded : defaultExpanded;
+
+        // Node Wrapper
+        const nodeEl = document.createElement('div');
+        nodeEl.className = `ml-${level * 4} mb-2`;
+
+        // Node Box (Clickable Area)
+        const boxEl = document.createElement('div');
+        boxEl.className = `node-box ${colorStyle.bg} ${colorStyle.border} p-3 rounded-lg shadow-sm ${colorStyle.text}`;
+        boxEl.setAttribute('data-level', level);
+
+        // Header (Title and Icons)
+        const headerEl = document.createElement('div');
+        headerEl.className = 'flex items-center text-lg font-semibold';
+
+        // Toggle Icon (Chevron)
+        const toggleIcon = document.createElement('span');
+        toggleIcon.className = 'toggle-icon mr-2';
+        if (hasChildren) {
+            toggleIcon.innerHTML = isExpanded ? getIconSvg('chevron-down') : getIconSvg('chevron-right');
+        } else {
+            // Placeholder for alignment if no children
+            toggleIcon.className = 'w-5 h-5 mr-2 inline-block';
+        }
+        headerEl.appendChild(toggleIcon);
+
+        // Main Icon (Brain, Code, etc.)
+        if (data.icon) {
+            const mainIcon = document.createElement('span');
+            mainIcon.className = 'icon';
+            mainIcon.innerHTML = getIconSvg(data.icon, colorStyle.text);
+            headerEl.appendChild(mainIcon);
+        }
+
+        // Title
+        const titleEl = document.createElement('span');
+        titleEl.textContent = data.title;
+        if (level === 0) titleEl.className = 'text-xl font-extrabold';
+        headerEl.appendChild(titleEl);
+
+        boxEl.appendChild(headerEl);
+
+        // Content (Optional: visible by default inside the box)
+        if (data.content) {
+            const contentEl = document.createElement('div');
+            contentEl.className = `mt-2 text-sm font-medium ${colorStyle.text.replace('-800', '-700')}`;
+            if (Array.isArray(data.content)) {
+                const ul = document.createElement('ul');
+                ul.className = 'list-disc list-inside space-y-1 pl-4';
+                data.content.forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = item;
+                    ul.appendChild(li);
+                });
+                contentEl.appendChild(ul);
+            } else {
+                const p = document.createElement('p');
+                p.textContent = data.content;
+                contentEl.appendChild(p);
+            }
+            boxEl.appendChild(contentEl);
+        }
+
+        // Event Listener for Toggling
+        if (hasChildren) {
+            boxEl.addEventListener('click', () => {
+                const childrenContainer = nodeEl.querySelector('.node-children');
+                if (childrenContainer) {
+                    const isCurrentlyVisible = childrenContainer.style.display !== 'none';
+                    childrenContainer.style.display = isCurrentlyVisible ? 'none' : 'block';
+                    toggleIcon.innerHTML = isCurrentlyVisible ? getIconSvg('chevron-right') : getIconSvg('chevron-down');
+                }
+            });
+        }
+
+        nodeEl.appendChild(boxEl);
+
+        // Children Container
+        if (hasChildren) {
+            const childrenContainer = document.createElement('div');
+            childrenContainer.className = 'node-children';
+            // Hide children if not expanded by default
+            if (!isExpanded) {
+                childrenContainer.style.display = 'none';
+            }
+
+            data.children.forEach(child => {
+                // Default expanded for the first two levels only
+                const childDefaultExpanded = level < 1;
+                childrenContainer.appendChild(renderNode(child, level + 1, childDefaultExpanded));
+            });
+
+            nodeEl.appendChild(childrenContainer);
+        }
+
+        return nodeEl;
+    }
+
+    // Fungsi untuk merender keseluruhan Mind Map
+    document.addEventListener('DOMContentLoaded', () => {
+        const rootEl = document.getElementById('mindmap-root');
+
+        // Render node utama (Level 0)
+        // Default expanded = true for Level 0 children
+        rootEl.appendChild(renderNode(mindmapData, 0, true));
+    });
+</script>
+
+</body>
+</html>
